@@ -9,10 +9,18 @@ const encode = (data: FormData) =>
   new URLSearchParams(Array.from(data.entries()).map(([key, value]) => [key, String(value)])).toString();
 
 const audienceStats = [
-  { value: '1.4M+', label: 'YouTube Views' },
-  { value: '6,500+', label: 'YouTube Subscribers' },
-  { value: '165+', label: 'Deep-Dive Videos' },
-  { value: 'Global', label: 'English-Speaking Tech Audience' },
+  { value: '1.42M+', label: 'Total YouTube Views' },
+  { value: '6,530+', label: 'YouTube Subscribers' },
+  { value: '~40%', label: 'Tier-1 Western Audience' },
+  { value: '#1 AU / #2 UK', label: 'Top Viewer Markets' },
+];
+
+const topMarkets = [
+  { market: 'Australia', share: '11.0%', note: 'Active right-hand-drive EV & PHEV buyers' },
+  { market: 'United Kingdom', share: '7.0%', note: 'Fastest-growing European Chinese EV market' },
+  { market: 'United States', share: '5.5%', note: 'Tech investors, analysts & EV enthusiasts' },
+  { market: 'Canada', share: '3.3%', note: 'North American EV & energy adopters' },
+  { market: 'Germany, NL, SG, NZ & EU', share: '12.8%', note: 'High-income EV, solar & tech markets' },
 ];
 
 const mediaServices = [
@@ -129,14 +137,33 @@ const Media: React.FC = () => {
           </a>
         </PageHero>
 
-        <section className="border-y border-slate-800 bg-slate-900/70 py-10">
-          <div className="mx-auto grid max-w-6xl grid-cols-2 gap-6 px-4 text-center sm:px-6 md:grid-cols-4 lg:px-8">
-            {audienceStats.map((stat) => (
-              <div key={stat.label} className="rounded-xl border border-slate-800 bg-slate-950/70 p-5">
-                <div className="text-3xl font-black tracking-tight text-white">{stat.value}</div>
-                <div className="mt-1 text-xs font-semibold uppercase tracking-wider text-slate-400">{stat.label}</div>
+        <section className="border-y border-slate-800 bg-slate-900/70 py-12">
+          <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+            <div className="grid grid-cols-2 gap-4 text-center md:grid-cols-4 md:gap-6">
+              {audienceStats.map((stat) => (
+                <div key={stat.label} className="rounded-xl border border-slate-800 bg-slate-950/70 p-5">
+                  <div className="text-2xl font-black tracking-tight text-white sm:text-3xl">{stat.value}</div>
+                  <div className="mt-1 text-xs font-semibold uppercase tracking-wider text-slate-400">{stat.label}</div>
+                </div>
+              ))}
+            </div>
+            <div className="mt-8 rounded-2xl border border-slate-800 bg-slate-950/70 p-6">
+              <div className="mb-4 flex flex-col justify-between gap-2 sm:flex-row sm:items-center">
+                <p className="text-xs font-bold uppercase tracking-[0.18em] text-volt">Verified 12-Month Audience Geography (YouTube Studio)</p>
+                <span className="text-xs text-slate-400">39.6% Tier-1 developed markets &middot; 7.28% avg CTR</span>
               </div>
-            ))}
+              <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
+                {topMarkets.map((item) => (
+                  <div key={item.market} className="rounded-xl border border-slate-800/80 bg-slate-900/60 p-4">
+                    <div className="flex items-baseline justify-between gap-2">
+                      <span className="text-sm font-bold text-white">{item.market}</span>
+                      <span className="text-sm font-black text-volt">{item.share}</span>
+                    </div>
+                    <p className="mt-1.5 text-xs leading-relaxed text-slate-400">{item.note}</p>
+                  </div>
+                ))}
+              </div>
+            </div>
           </div>
         </section>
 
