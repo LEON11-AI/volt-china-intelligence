@@ -16,6 +16,7 @@ const Navbar: React.FC<{ forceDark?: boolean }> = ({ forceDark = false }) => {
   const navLinks = [
     { name: 'YouTube', href: 'https://www.youtube.com/@VoltChina' },
     { name: 'Free Brief', href: '/#brief' },
+    { name: 'Sponsorships', href: '/media' },
     { name: 'Intelligence', href: '/intelligence' },
     { name: 'Robotics Access', href: '/robotics' },
     { name: 'About', href: '/#about' },

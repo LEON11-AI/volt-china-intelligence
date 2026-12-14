@@ -1,11 +1,10 @@
-import React, { useEffect, useState, useRef } from 'react';
+import React, { useRef } from 'react';
 import { useNavigate } from 'react-router-dom';
 import Navbar from '../../../components/Navbar';
 import Footer from '../../../components/Footer';
 import PageHero from '../../../components/PageHero';
 
 const BYD_Humanoid_Robot: React.FC = () => {
-  const [src, setSrc] = useState<string>('');
   const iframeRef = useRef<HTMLIFrameElement | null>(null);
   const navigate = useNavigate();
 
@@ -18,27 +17,22 @@ const BYD_Humanoid_Robot: React.FC = () => {
     } catch { navigate('/research'); }
   };
 
-  useEffect(() => {
-    const pickSrc = async () => {
-      const candidates = [
-        '/reports/byd-humanoid-robot.html',
-        '/exclusive/byd-humanoid-robot.html',
-        '/byd-humanoid-robot.html'
-      ];
-      for (const url of candidates) {
-        try {
-          const res = await fetch(url, { method: 'HEAD' });
-          if (res.ok) { setSrc(url); return; }
-        } catch {}
-      }
-      setSrc('');
-    };
-    pickSrc();
-  }, []);
+  const syncIframeHeight = () => {
+    const el = iframeRef.current;
+    if (!el) return;
+    try {
+      const h = Math.max(
+        el.contentWindow?.document?.documentElement?.scrollHeight || 0,
+        el.contentWindow?.document?.body?.scrollHeight || 0,
+        900
+      );
+      el.style.height = `${h + 32}px`;
+    } catch {}
+  };
 
   return (
     <div className="min-h-screen bg-slate-950 font-sans">
-      <Navbar />
+      <Navbar forceDark />
       <main>
         <PageHero compact eyebrow="EDITORIAL ANALYSIS" title="BYD Humanoid Robotics" description="Editorial analysis of BYD reported humanoid-robotics roadmaps and manufacturing ambitions.">
           <a href="/research" className="inline-flex items-center gap-2 rounded-lg border border-white/20 bg-slate-950/35 px-5 py-3 text-sm font-bold text-white shadow-lg shadow-black/20 backdrop-blur-xl transition-all hover:border-volt hover:bg-slate-900">Browse Research <i className="fa-solid fa-arrow-right text-xs" /></a>
@@ -52,22 +46,18 @@ const BYD_Humanoid_Robot: React.FC = () => {
             </a>
             <a href="https://voltchina.substack.com/subscribe" target="_blank" rel="noopener noreferrer" className="px-4 py-2 rounded-md bg-volt hover:bg-volt-hover text-white text-sm font-semibold">Subscribe for Access</a>
           </div>
-          {src ? (
-            <iframe
-              ref={iframeRef}
-              src={src}
-              onLoad={() => {
-                const el = iframeRef.current; if (!el) return;
-                try {
-                  const h = el.contentWindow?.document?.documentElement?.scrollHeight || el.contentWindow?.document?.body?.scrollHeight || 0;
-                  if (h) el.style.height = h + 'px';
-                } catch {}
-              }}
-              style={{ width: '100%', height: '100vh', border: '0', background: '#020617', borderRadius: '12px' }}
-            />
-          ) : (
-            <div className="bg-slate-900 border border-slate-800 rounded-xl p-6 text-slate-400">Place the HTML file under <code>/public/reports/byd-humanoid-robot.html</code>.</div>
-          )}
+          <iframe
+            ref={iframeRef}
+            title="BYD Humanoid Robot Strategy Analysis"
+            src="/reports/byd-humanoid-robot.html"
+            onLoad={() => {
+              syncIframeHeight();
+              window.setTimeout(syncIframeHeight, 600);
+              window.setTimeout(syncIframeHeight, 1500);
+            }}
+            className="w-full rounded-xl border border-slate-800 bg-slate-950"
+            style={{ minHeight: '1100px' }}
+          />
         </div>
         </section>
       </main>

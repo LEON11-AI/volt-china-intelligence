@@ -1,7 +1,8 @@
 import React from 'react';
-import { BrowserRouter, Routes, Route } from 'react-router-dom';
+import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
 import Home from './src/pages/Home';
 import Business from './src/pages/Business';
+import Media from './src/pages/Media';
 import Sourcing from './src/pages/Sourcing';
 import Robotics from './src/pages/Robotics';
 import ResearchIndex from './src/pages/ResearchIndex';
@@ -16,6 +17,7 @@ import RequestAccess from './src/pages/RequestAccess';
 import SupplierMapThanks from './src/pages/SupplierMapThanks';
 import SampleBrief from './src/pages/SampleBrief';
 import Legal from './src/pages/Legal';
+import NotFound from './src/pages/NotFound';
 import RoboticsAdmin from './src/pages/RoboticsAdmin';
 import ScrollMotion from './components/ScrollMotion';
 import PageMetadata from './components/PageMetadata';
@@ -29,6 +31,12 @@ const App: React.FC = () => {
       <ScrollMotion />
       <Routes>
         <Route path="/" element={<Home />} />
+        <Route path="/media" element={<Media />} />
+        <Route path="/sponsorships" element={<Navigate to="/media" replace />} />
+        <Route path="/advertise" element={<Navigate to="/media" replace />} />
+        <Route path="/about" element={<Navigate to="/#about" replace />} />
+        <Route path="/pricing" element={<Navigate to="/intelligence" replace />} />
+        <Route path="/contact" element={<Navigate to="/media#sponsor-inquiry" replace />} />
         <Route path="/business" element={<Business />} />
         <Route path="/intelligence" element={<Business />} />
         <Route path="/robotics" element={<Robotics />} />
@@ -50,6 +58,7 @@ const App: React.FC = () => {
         <Route path="/exclusive/vip-supply-9961" element={<HuaweiStocksList />} />
         <Route path="/privacy" element={<Legal type="privacy" />} />
         <Route path="/terms" element={<Legal type="terms" />} />
+        <Route path="*" element={<NotFound />} />
       </Routes>
     </BrowserRouter>
   );

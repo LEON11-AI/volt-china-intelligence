@@ -58,8 +58,8 @@ const Hero: React.FC = () => {
         </div>
 
         <div className="mx-auto grid max-w-5xl grid-cols-2 gap-4 border-t border-slate-800/50 pt-8 md:grid-cols-4">
-          <Stat value="1M+" label="YouTube Views" />
-          <Stat value="6,000+" label="YouTube Subscribers" />
+          <Stat value="1.4M+" label="YouTube Views" />
+          <Stat value="6,500+" label="YouTube Subscribers" />
           <Stat value="Weekly" label="English Brief" />
           <Stat value="Global" label="English-Speaking Audience" />
         </div>

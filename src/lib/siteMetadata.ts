@@ -214,6 +214,13 @@ export const PAGE_METADATA: Record<string, PageMetadata> = {
     image: `${SITE_URL}/og-image.jpg`,
     schema: webPage('/terms', 'Terms of Use | VoltChina', 'Terms governing VoltChina research, commentary, forms, and commercial service inquiries.'),
   },
+  '/media': {
+    path: '/media',
+    title: 'Sponsorships & Media Kit | VoltChina',
+    description: 'Partner with VoltChina through clearly disclosed YouTube sponsorships, dedicated technical explainers, and Weekly Brief placements.',
+    image: `${SITE_URL}/og-image.jpg`,
+    schema: webPage('/media', 'Sponsorships & Media Kit | VoltChina', 'Partner with VoltChina through clearly disclosed YouTube sponsorships, dedicated technical explainers, and Weekly Brief placements.'),
+  },
 };
 
 const normalisePath = (value: string) => {

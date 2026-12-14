@@ -4,6 +4,7 @@ import Hero from '../../components/Hero';
 import RoboticsAccessPilot from '../../components/RoboticsAccessPilot';
 import PricingPlans from '../../components/PricingPlans';
 import DatabasePreview from '../../components/DatabasePreview';
+import MediaPartnerships from '../../components/MediaPartnerships';
 import About from '../../components/About';
 import Footer from '../../components/Footer';
 
@@ -15,6 +16,7 @@ const Home: React.FC = () => (
       <RoboticsAccessPilot />
       <DatabasePreview />
       <PricingPlans />
+      <MediaPartnerships />
       <About />
     </main>
     <Footer />

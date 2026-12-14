@@ -32,7 +32,7 @@ const SampleBrief: React.FC = () => {
         description="What publicly accessible corporate, patent, standards, and official-event records support about the reported 2027 demonstration and around-2030 mass-production milestones."
       >
         <div className="text-center">
-          <p className="mx-auto max-w-4xl text-sm leading-relaxed text-slate-400">This is an independently prepared public research sample created to demonstrate VoltChina閳ユ獨 methodology. It was not commissioned by a client.</p>
+          <p className="mx-auto max-w-4xl text-sm leading-relaxed text-slate-400">This is an independently prepared public research sample created to demonstrate VoltChina&rsquo;s methodology. It was not commissioned by a client.</p>
           <div className="mt-5 flex flex-wrap justify-center gap-3 text-xs font-medium"><span className="rounded-full border border-white/15 bg-slate-950/35 px-3 py-1 text-slate-300 backdrop-blur-xl">Information cut-off: 17 July 2026</span><span className="rounded-full border border-white/15 bg-slate-950/35 px-3 py-1 text-slate-300 backdrop-blur-xl">Public-source-first method</span></div>
           <div className="mt-7 flex flex-col justify-center gap-4 sm:flex-row sm:items-center"><ReportButton /><Link to="/intelligence#research-request" className="inline-flex items-center gap-2 rounded-lg border border-white/20 bg-slate-950/35 px-6 py-3 font-bold text-white shadow-lg shadow-black/20 backdrop-blur-xl transition-all hover:border-volt hover:bg-slate-900">Submit a Research Question <i className="fa-solid fa-arrow-right text-xs" /></Link></div>
         </div>
