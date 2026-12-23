@@ -6,12 +6,12 @@ const About: React.FC = () => (
       <img src="/VC.png" alt="VoltChina" loading="lazy" width="88" height="88" className="h-20 w-20 rounded-xl object-cover shadow-2xl md:h-24 md:w-24" />
       <div>
         <p className="mb-3 text-sm font-semibold uppercase tracking-[0.2em] text-volt">About VoltChina</p>
-        <h2 className="text-3xl font-bold text-white md:text-4xl">China-source context for global technical decisions</h2>
+        <h2 className="text-3xl font-bold text-white md:text-4xl">Decoding the Engineering Behind China&rsquo;s EVs and Physical AI</h2>
         <p className="mt-4 max-w-4xl leading-relaxed text-slate-300">
-          Founded by <strong className="font-semibold text-white">Leon</strong>, VoltChina is an independent English-language media and research project decoding China&rsquo;s electric vehicles, batteries, smart-driving systems, robotics, and advanced manufacturing.
+          Founded by <strong className="font-semibold text-white">Leon</strong>, VoltChina is an independent English-language engineering investigative media outlet covering China&rsquo;s electric vehicles, batteries, megawatt charging, smart driving, and physical AI.
         </p>
         <p className="mt-4 max-w-4xl leading-relaxed text-slate-400">
-          Working directly from Chinese-language primary sources&mdash;regulatory filings, patent records, technical specifications, supplier disclosures, and independent testing&mdash;VoltChina separates confirmed facts, company claims, inference, and open verification gaps for global viewers, analysts, and engineering teams.
+          Whenever a Chinese company announces an unbelievable new technology, global viewers come to VoltChina to see how it actually works, how much is real, and what compromises it took. Working directly from Chinese-language primary sources&mdash;MIIT regulatory filings, patent records, BOM specs, financial disclosures, and physics models&mdash;we strictly separate confirmed facts, company claims, and open verification gaps.
         </p>
         <div className="mt-6 flex flex-wrap items-center gap-3 text-xs font-semibold">
           <a href="https://www.youtube.com/@VOLTCHINA" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 rounded-lg border border-slate-800 bg-slate-900 px-3.5 py-2 text-slate-200 transition-colors hover:border-volt hover:text-white">

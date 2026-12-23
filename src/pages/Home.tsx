@@ -13,10 +13,10 @@ const Home: React.FC = () => (
     <Navbar />
     <main>
       <Hero />
-      <RoboticsAccessPilot />
-      <DatabasePreview />
-      <PricingPlans />
       <MediaPartnerships />
+      <DatabasePreview />
+      <RoboticsAccessPilot />
+      <PricingPlans />
       <About />
     </main>
     <Footer />

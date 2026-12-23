@@ -11,16 +11,16 @@ const encode = (data: FormData) =>
 const audienceStats = [
   { value: '1.42M+', label: 'Total YouTube Views' },
   { value: '6,530+', label: 'YouTube Subscribers' },
-  { value: '~40%', label: 'Tier-1 Western Audience' },
-  { value: '#1 AU / #2 UK', label: 'Top Viewer Markets' },
+  { value: '42.3%', label: 'AU / UK / EU / US / CA' },
+  { value: '0 Overseas', label: 'Sample Shipping Needed' },
 ];
 
 const topMarkets = [
-  { market: 'Australia', share: '11.0%', note: 'Active right-hand-drive EV & PHEV buyers' },
-  { market: 'United Kingdom', share: '7.0%', note: 'Fastest-growing European Chinese EV market' },
-  { market: 'United States', share: '5.5%', note: 'Tech investors, analysts & EV enthusiasts' },
-  { market: 'Canada', share: '3.3%', note: 'North American EV & energy adopters' },
-  { market: 'Germany, NL, SG, NZ & EU', share: '12.8%', note: 'High-income EV, solar & tech markets' },
+  { market: 'Australia', share: '11.00%', note: '#1 market · RHD EV, solar & off-grid buyers' },
+  { market: 'United Kingdom', share: '7.00%', note: '#2 market · UK + EU/EEA/CH combined = 22.41%' },
+  { market: 'United States', share: '5.55%', note: '#4 market · EV, portable power & tech buyers' },
+  { market: 'Canada', share: '3.30%', note: '#5 market · North American EV & cold-climate adopters' },
+  { market: 'Germany & Rest of EU/EEA', share: '15.41%', note: 'DE 2.71% + NL, SE, NO, CH, FR, IE & broader EU' },
 ];
 
 const mediaServices = [
@@ -116,8 +116,8 @@ const Media: React.FC = () => {
       <main>
         <PageHero
           eyebrow="SPONSORSHIPS & MEDIA KIT"
-          title="Reach a Global Audience Tracking China's EV & Hard-Tech Wave"
-          description="VoltChina partners with relevant hardware, energy, investing, and technology brands through clearly disclosed YouTube integrations, technical explainers, and newsletter placements."
+          title="Reach Global Tech Consumers Decoding China's EV & Physical AI Wave"
+          description="VoltChina partners with portable power, home energy, EV charging, automotive tech, and investing brands through clearly disclosed YouTube integrations, technical explainers, and Weekly Brief placements — produced in China with zero overseas shipping required."
           matchHomeHero
         >
           <a
@@ -149,8 +149,8 @@ const Media: React.FC = () => {
             </div>
             <div className="mt-8 rounded-2xl border border-slate-800 bg-slate-950/70 p-6">
               <div className="mb-4 flex flex-col justify-between gap-2 sm:flex-row sm:items-center">
-                <p className="text-xs font-bold uppercase tracking-[0.18em] text-volt">Verified 12-Month Audience Geography (YouTube Studio)</p>
-                <span className="text-xs text-slate-400">39.6% Tier-1 developed markets &middot; 7.28% avg CTR</span>
+                <p className="text-xs font-bold uppercase tracking-[0.18em] text-volt">Verified 12-Month Audience Geography (YouTube Studio · 413,616 Views)</p>
+                <span className="text-xs text-slate-400">Top 5 Western: 29.55% &middot; UK + EU/EEA: 22.41% &middot; UK + EU + US + CA: 31.26%</span>
               </div>
               <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
                 {topMarkets.map((item) => (
@@ -162,6 +162,10 @@ const Media: React.FC = () => {
                     <p className="mt-1.5 text-xs leading-relaxed text-slate-400">{item.note}</p>
                   </div>
                 ))}
+              </div>
+              <div className="mt-4 flex flex-col justify-between gap-2 border-t border-slate-800/80 pt-4 text-xs text-slate-400 sm:flex-row sm:items-center">
+                <span><strong className="text-slate-200">China-Based Creator Advantage:</strong> Domestic China sample delivery or remote engineering integration &mdash; zero cross-border freight or customs delays for UK/EU/US/AU campaigns.</span>
+                <span className="shrink-0 font-semibold text-slate-300">AU + UK + EU/EEA + US + CA = 42.26%</span>
               </div>
             </div>
           </div>
@@ -215,7 +219,7 @@ const Media: React.FC = () => {
               <p className="mb-3 text-sm font-semibold uppercase tracking-[0.2em] text-volt">Audience Fit</p>
               <h2 className="text-3xl font-bold text-white">Best-performing partner categories</h2>
               <p className="mt-4 leading-relaxed text-slate-400">
-                VoltChina viewers are technically curious EV owners, investors, engineers, and early adopters following global energy and manufacturing shifts.
+                VoltChina viewers are globally English-speaking, engineering-curious tech consumers with purchasing decision power &mdash; EV drivers, home-energy buyers, and hardware enthusiasts who value primary-source specs over marketing fluff.
               </p>
             </div>
             <div className="grid gap-3">

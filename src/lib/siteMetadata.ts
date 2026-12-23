@@ -14,15 +14,16 @@ const organization = {
   '@type': 'Organization',
   '@id': ORGANIZATION_ID,
   name: 'VoltChina',
-  alternateName: 'VoltChina Intelligence',
+  alternateName: 'VOLTCHINA',
   url: SITE_URL,
   logo: `${SITE_URL}/VC.png`,
   image: `${SITE_URL}/og-image.jpg`,
-  description: 'Source-verified Chinese-language intelligence for focused questions about China\'s EVs, batteries, robotics, suppliers, and manufacturing.',
+  description: 'Independent English-language engineering investigative media decoding China\'s EVs, batteries, charging, smart driving, and physical AI through primary Chinese sources.',
   email: 'business@voltchina.net',
   sameAs: [
-    'https://www.youtube.com/@VoltChina',
+    'https://www.youtube.com/@VOLTCHINA',
     'https://voltchina.substack.com/',
+    'https://x.com/VoltChinaEV',
   ],
 };
 
@@ -41,8 +42,8 @@ const webPage = (path: string, name: string, description: string, type = 'WebPag
 export const PAGE_METADATA: Record<string, PageMetadata> = {
   '/': {
     path: '/',
-    title: 'VoltChina | Source-Verified China Intelligence',
-    description: 'Source-verified Chinese-language intelligence for focused questions about China\'s EVs, batteries, robotics, suppliers, and manufacturing.',
+    title: 'VoltChina | Decoding the Engineering Behind China\'s EVs and Physical AI',
+    description: 'Independent English-language engineering investigative media decoding China\'s EVs, batteries, charging, smart driving, and physical AI through primary Chinese sources.',
     image: `${SITE_URL}/og-image.jpg`,
     schema: {
       '@context': 'https://schema.org',
@@ -53,11 +54,11 @@ export const PAGE_METADATA: Record<string, PageMetadata> = {
           '@id': `${SITE_URL}/#website`,
           url: SITE_URL,
           name: 'VoltChina',
-          description: 'Chinese-language source intelligence for EV and hard-tech research.',
+          description: 'Decoding the engineering behind China\'s EVs and Physical AI.',
           inLanguage: 'en',
           publisher: { '@id': ORGANIZATION_ID },
         },
-        webPage('/', 'VoltChina | Source-Verified China Intelligence', 'Source-verified Chinese-language intelligence for focused questions about China\'s EVs, batteries, robotics, suppliers, and manufacturing.'),
+        webPage('/', 'VoltChina | Decoding the Engineering Behind China\'s EVs and Physical AI', 'Independent English-language engineering investigative media decoding China\'s EVs, batteries, charging, smart driving, and physical AI through primary Chinese sources.'),
       ],
     },
   },
@@ -217,9 +218,9 @@ export const PAGE_METADATA: Record<string, PageMetadata> = {
   '/media': {
     path: '/media',
     title: 'Sponsorships & Media Kit | VoltChina',
-    description: 'Partner with VoltChina through clearly disclosed YouTube sponsorships, dedicated technical explainers, and Weekly Brief placements.',
+    description: 'Partner with VoltChina to reach 1.42M+ YouTube views across Australia, UK, Europe, the US, and Canada with clearly disclosed EV & tech integrations and zero overseas shipping.',
     image: `${SITE_URL}/og-image.jpg`,
-    schema: webPage('/media', 'Sponsorships & Media Kit | VoltChina', 'Partner with VoltChina through clearly disclosed YouTube sponsorships, dedicated technical explainers, and Weekly Brief placements.'),
+    schema: webPage('/media', 'Sponsorships & Media Kit | VoltChina', 'Partner with VoltChina to reach 1.42M+ YouTube views across Australia, UK, Europe, the US, and Canada with clearly disclosed EV & tech integrations and zero overseas shipping.'),
   },
 };
 

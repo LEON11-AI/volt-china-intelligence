@@ -29,39 +29,40 @@ const Hero: React.FC = () => {
       <div className="relative z-10 mx-auto w-full max-w-[90rem] px-4 text-center sm:px-6 lg:px-8">
         <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-white/15 bg-slate-950/35 px-3 py-1 text-xs font-semibold uppercase tracking-[0.14em] text-volt shadow-lg shadow-black/20 backdrop-blur-xl animate-fade-in-up">
           <span className="relative flex h-2 w-2"><span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-volt opacity-75" /><span className="relative inline-flex h-2 w-2 rounded-full bg-volt" /></span>
-          Chinese-Language Source Intelligence
+          Independent Engineering Investigative Media
         </div>
 
-        <h1 className="hero-title-line mx-auto mb-6 max-w-[72rem] text-3xl font-black uppercase leading-[0.93] tracking-[-0.05em] text-white [text-wrap:balance] sm:text-5xl md:text-6xl lg:text-[clamp(3.75rem,4vw,4.75rem)]">
-          Verify Claims About China&apos;s EV and Hard-Tech Sectors Before Deeper Diligence
+        <h1 className="hero-title-line mx-auto mb-6 max-w-[72rem] text-3xl font-black uppercase leading-[0.95] tracking-[-0.04em] text-white [text-wrap:balance] sm:text-5xl md:text-6xl lg:text-[clamp(3.5rem,4vw,4.6rem)]">
+          Decoding the Engineering Behind China&apos;s EVs and Physical AI
         </h1>
 
-        <p className="mx-auto mb-8 max-w-3xl text-base leading-[1.5] text-slate-300 md:text-lg">
-          VoltChina turns difficult-to-check Chinese-language public sources into concise written assessments&mdash;separating confirmed facts, company claims, unknowns, and the questions worth investigating further.
+        <p className="mx-auto mb-8 max-w-3xl text-base leading-[1.55] text-slate-300 md:text-lg">
+          Whenever a Chinese automaker or hardware company announces an unbelievable breakthrough, VoltChina digs into primary Chinese filings, teardown specs, and physics models to show how it actually works, what is confirmed, and what compromises it took.
         </p>
 
-        <div className="mb-3 flex flex-col items-center justify-center gap-3 sm:flex-row">
-          <a href="/research/byd-solid-state-battery-2026" onClick={() => trackEvent('click_public_sample')} className="w-full rounded-lg bg-volt px-6 py-3 font-bold text-white shadow-lg shadow-volt/20 transition-all hover:bg-volt-hover hover:shadow-volt/40 sm:w-auto">See a Public Research Sample</a>
-          <a href="/intelligence#research-request" onClick={() => trackEvent('click_submit_research_question')} className="w-full rounded-lg border border-white/20 bg-slate-950/35 px-6 py-3 font-bold text-white shadow-lg shadow-black/20 backdrop-blur-xl transition-all hover:border-volt/80 hover:bg-slate-950/55 hover:shadow-volt/10 sm:w-auto">Submit a Research Question</a>
+        <div className="mb-4 flex flex-col items-center justify-center gap-3 sm:flex-row">
+          <a href="https://www.youtube.com/@VOLTCHINA" target="_blank" rel="noopener noreferrer" className="inline-flex w-full items-center justify-center gap-2 rounded-lg bg-volt px-6 py-3 font-bold text-white shadow-lg shadow-volt/20 transition-all hover:bg-volt-hover hover:shadow-volt/40 sm:w-auto"><i className="fa-brands fa-youtube" /> Watch on YouTube</a>
+          <a href="/media" className="w-full rounded-lg border border-white/20 bg-slate-950/35 px-6 py-3 font-bold text-white shadow-lg shadow-black/20 backdrop-blur-xl transition-all hover:border-volt/80 hover:bg-slate-950/55 hover:shadow-volt/10 sm:w-auto">Sponsorships &amp; Media Kit</a>
+          <a href="/research/byd-solid-state-battery-2026" onClick={() => trackEvent('click_public_sample')} className="w-full rounded-lg border border-white/15 bg-slate-900/40 px-6 py-3 font-semibold text-slate-200 backdrop-blur-xl transition-all hover:border-white/35 hover:text-white sm:w-auto">Public Research Sample</a>
         </div>
-        <p className="mb-8 text-sm font-medium text-slate-400">100% async. No calls required. Scope, pricing, delivery, and follow-up are handled in writing.</p>
+        <p className="mb-8 text-sm font-medium text-slate-400">Primary Chinese-language documents, BOM &amp; physics checks, and zero PR hype &mdash; built for global EV buyers, engineers, and tech consumers.</p>
 
         <div className="mx-auto mb-16 max-w-3xl rounded-2xl border border-white/15 bg-slate-950/45 p-6 shadow-2xl shadow-black/30 backdrop-blur-xl">
           <div className="mb-4 flex items-center justify-center gap-2 text-volt"><i className="fa-solid fa-envelope-open-text" /><span className="text-sm font-bold uppercase tracking-wider">Free Weekly Brief</span></div>
-          <h3 className="mb-3 text-lg font-medium leading-snug text-slate-300 md:text-xl"><span className="mb-2 block text-2xl font-bold text-white md:text-3xl">Get the China EV &amp; Hard-Tech Intelligence Brief</span>A weekly source-backed brief decoding China&apos;s EV, battery, smart-driving, robotics, and manufacturing breakthroughs through engineering, cost, yield, and supply-chain signals.</h3>
-          <p className="mb-6 text-sm text-slate-400">Also available: the 11-page BYD All-Solid-State Battery Evidence Report, updated 17 July 2026.</p>
+          <h3 className="mb-3 text-lg font-medium leading-snug text-slate-300 md:text-xl"><span className="mb-2 block text-2xl font-bold text-white md:text-3xl">Get the China EV &amp; Physical AI Engineering Brief</span>A weekly source-backed brief decoding China&apos;s EV, battery, charging, smart-driving, and physical AI breakthroughs &mdash; separating confirmed facts, company claims, and real-world trade-offs.</h3>
+          <p className="mb-6 text-sm text-slate-400">Includes direct links to our primary datasets &amp; the 11-page BYD All-Solid-State Battery Evidence Report.</p>
           <form onSubmit={handleSubscribe} className="flex flex-col gap-3 sm:flex-row">
             <input type="email" value={email} onChange={(event) => setEmail(event.target.value)} placeholder="Enter your email..." required className="flex-1 rounded-lg border border-white/15 bg-slate-800/45 px-4 py-3 text-white backdrop-blur-md transition-all placeholder-slate-500 focus:border-volt focus:outline-none focus:ring-1 focus:ring-volt" />
             <button type="submit" className="flex items-center justify-center whitespace-nowrap rounded-lg bg-volt px-6 py-3 font-bold text-white shadow-lg shadow-volt/20 transition-all hover:bg-volt-hover hover:shadow-volt/40">Subscribe Free</button>
           </form>
-          <p className="mt-3 text-xs text-slate-600">Chinese-source context, engineering explanations, and manufacturing signals. Unsubscribe anytime.</p>
+          <p className="mt-3 text-xs text-slate-500">Chinese-source documents, engineering breakdowns, and cost-teardown signals. Unsubscribe anytime.</p>
         </div>
 
         <div className="mx-auto grid max-w-5xl grid-cols-2 gap-4 border-t border-slate-800/50 pt-8 md:grid-cols-4">
-          <Stat value="1.4M+" label="YouTube Views" />
-          <Stat value="6,500+" label="YouTube Subscribers" />
+          <Stat value="1.42M+" label="YouTube Views" />
+          <Stat value="6,530+" label="YouTube Subscribers" />
+          <Stat value="42.3%" label="AU / UK / EU / US / CA" />
           <Stat value="Weekly" label="English Brief" />
-          <Stat value="Global" label="English-Speaking Audience" />
         </div>
       </div>
     </section>

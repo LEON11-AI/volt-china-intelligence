@@ -14,7 +14,7 @@ const Navbar: React.FC<{ forceDark?: boolean }> = ({ forceDark = false }) => {
   }, []);
 
   const navLinks = [
-    { name: 'YouTube', href: 'https://www.youtube.com/@VoltChina' },
+    { name: 'YouTube', href: 'https://www.youtube.com/@VOLTCHINA' },
     { name: 'Free Brief', href: '/#brief' },
     { name: 'Sponsorships', href: '/media' },
     { name: 'Intelligence', href: '/intelligence' },
@@ -53,7 +53,7 @@ const Navbar: React.FC<{ forceDark?: boolean }> = ({ forceDark = false }) => {
             <Link to="/" className="flex items-center gap-2 group">
               <img src="/VC.png" alt="Volt China Logo" className="h-11 w-11 rounded-xl object-cover sm:h-16 sm:w-16" />
               <span className="text-base font-bold tracking-tight text-white sm:text-xl">
-                VOLT CHINA <span className="hidden font-light text-slate-400 sm:inline">| Intelligence</span>
+                VOLT CHINA <span className="hidden font-light text-slate-400 sm:inline">| EV &amp; Physical AI</span>
               </span>
             </Link>
           </div>
@@ -102,7 +102,7 @@ const Navbar: React.FC<{ forceDark?: boolean }> = ({ forceDark = false }) => {
               <Link to="/" className="flex items-center gap-2 group" onClick={() => setMobileMenuOpen(false)}>
                 <img src="/VC.png" alt="Volt China Logo" className="w-12 h-12 rounded-xl object-cover" />
                 <span className="text-xl font-bold tracking-tight text-white">
-                  VOLT CHINA <span className="font-light text-slate-400">| Intelligence</span>
+                  VOLT CHINA <span className="font-light text-slate-400">| EV &amp; Physical AI</span>
                 </span>
               </Link>
             </div>
