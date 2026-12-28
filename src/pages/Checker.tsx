@@ -78,6 +78,15 @@ const Checker: React.FC = () => {
   );
 
   const tone = verdictStyles[result.verdictTone];
+  const sliderPct = Math.min(
+    100,
+    Math.max(
+      0,
+      ((annualDistance - market.minDistance) /
+        Math.max(market.maxDistance - market.minDistance, 1)) *
+        100,
+    ),
+  );
 
   const handleSubscribe = (e: React.FormEvent) => {
     e.preventDefault();
@@ -227,24 +236,48 @@ const Checker: React.FC = () => {
                   <span className="flex h-5 w-5 items-center justify-center rounded-full bg-volt text-[11px] font-bold text-white">4</span>
                   Annual Driving Distance
                 </span>
-                <span className="text-sm font-extrabold text-white">
-                  {annualDistance.toLocaleString()} {market.distanceUnit}/yr
+                <span className="inline-flex items-baseline gap-1 text-sm font-extrabold text-white">
+                  <span translate="no" className="notranslate tabular-nums text-base text-red-400">
+                    {annualDistance.toLocaleString()}
+                  </span>
+                  <span translate="no" className="notranslate text-xs text-slate-300">
+                    {market.distanceUnit}/yr
+                  </span>
                 </span>
               </label>
-              <div className="rounded-xl border border-slate-700/80 bg-slate-950/60 p-4">
-                <input
-                  type="range"
-                  min={market.minDistance}
-                  max={market.maxDistance}
-                  step={market.stepDistance}
-                  value={annualDistance}
-                  onChange={(e) => setAnnualDistance(Number(e.target.value))}
-                  className="h-2 w-full cursor-pointer appearance-none rounded-lg bg-slate-700 accent-volt"
-                />
-                <div className="mt-2 flex justify-between text-[11px] text-slate-500">
-                  <span>{market.minDistance.toLocaleString()} {market.distanceUnit}</span>
-                  <span>5-Yr Total: {(annualDistance * 5).toLocaleString()} {market.distanceUnit}</span>
-                  <span>{market.maxDistance.toLocaleString()} {market.distanceUnit}</span>
+              <div className="rounded-xl border border-slate-700/80 bg-slate-950/60 px-4 pb-3.5 pt-8">
+                <div className="relative">
+                  <div
+                    translate="no"
+                    className="notranslate pointer-events-none absolute -top-7 -translate-x-1/2 whitespace-nowrap rounded-md border border-volt/60 bg-volt px-2 py-0.5 text-[11px] font-extrabold tabular-nums text-white shadow-md shadow-volt/30"
+                    style={{ left: `clamp(48px, ${sliderPct}%, calc(100% - 48px))` }}
+                  >
+                    {annualDistance.toLocaleString()} {market.distanceUnit}
+                  </div>
+                  <input
+                    type="range"
+                    min={market.minDistance}
+                    max={market.maxDistance}
+                    step={market.stepDistance}
+                    value={annualDistance}
+                    onChange={(e) => setAnnualDistance(Number(e.target.value))}
+                    aria-label="Annual Driving Distance"
+                    className="h-2 w-full cursor-pointer appearance-none rounded-lg bg-slate-700 accent-volt focus:outline-none"
+                  />
+                </div>
+                <div className="mt-2.5 flex items-center justify-between text-[11px] text-slate-500">
+                  <span translate="no" className="notranslate tabular-nums">
+                    {market.minDistance.toLocaleString()} {market.distanceUnit}
+                  </span>
+                  <span className="text-slate-400">
+                    5-Yr:{' '}
+                    <strong translate="no" className="notranslate tabular-nums text-slate-200">
+                      {(annualDistance * 5).toLocaleString()} {market.distanceUnit}
+                    </strong>
+                  </span>
+                  <span translate="no" className="notranslate tabular-nums">
+                    {market.maxDistance.toLocaleString()} {market.distanceUnit}
+                  </span>
                 </div>
               </div>
             </div>
@@ -252,7 +285,11 @@ const Checker: React.FC = () => {
         </section>
 
         {/* CARD 1: VERDICT + PRICE & GENERATION REALITY */}
-        <section data-scroll-motion-skip className={`mb-8 rounded-2xl border p-6 shadow-xl ${tone.border} ${tone.bg}`}>
+        <section
+          key={`verdict-${marketId}-${profileId}-${modelId}`}
+          data-scroll-motion-skip
+          className={`mb-8 rounded-2xl border p-6 shadow-xl ${tone.border} ${tone.bg}`}
+        >
           <div className="flex flex-col gap-4 lg:flex-row lg:items-start lg:justify-between">
             <div className="max-w-4xl">
               <div className="mb-3 flex flex-wrap items-center gap-2.5">
@@ -294,7 +331,11 @@ const Checker: React.FC = () => {
         </section>
 
         {/* CARD 2: 5-YEAR TRUE COST LEDGER + DEALBREAKERS */}
-        <section data-scroll-motion-skip className="mb-8 grid grid-cols-1 gap-6 lg:grid-cols-12">
+        <section
+          key={`tco-${marketId}-${profileId}-${modelId}`}
+          data-scroll-motion-skip
+          className="mb-8 grid grid-cols-1 gap-6 lg:grid-cols-12"
+        >
           <div className="rounded-2xl border border-slate-800 bg-slate-900/75 p-6 lg:col-span-8">
             <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
               <div>
@@ -325,7 +366,7 @@ const Checker: React.FC = () => {
                         <span className="ml-2 text-xs text-slate-400">{c.sublabel}</span>
                       </div>
                       <div className="text-lg font-black text-white">
-                        {fmtMoney(c.totalFiveYr)}
+                        <span translate="no" className="notranslate tabular-nums">{fmtMoney(c.totalFiveYr)}</span>
                         <span className="ml-1 text-[11px] font-medium text-slate-400">/ 5 yrs</span>
                       </div>
                     </div>
@@ -342,20 +383,21 @@ const Checker: React.FC = () => {
                     <div className="grid grid-cols-2 gap-2 text-xs sm:grid-cols-4">
                       <div className="rounded-lg bg-slate-900/90 px-2.5 py-1.5">
                         <div className="text-[10px] uppercase text-slate-500">Sticker / OTR</div>
-                        <div className="font-bold text-slate-200">{fmtMoney(c.purchasePrice)}</div>
+                        <div translate="no" className="notranslate font-bold tabular-nums text-slate-200">{fmtMoney(c.purchasePrice)}</div>
                       </div>
                       <div className="rounded-lg bg-slate-900/90 px-2.5 py-1.5">
                         <div className="text-[10px] uppercase text-slate-500">5-Yr Energy</div>
-                        <div className="font-bold text-slate-200">{fmtMoney(c.fiveYrEnergy)}</div>
+                        <div translate="no" className="notranslate font-bold tabular-nums text-slate-200">{fmtMoney(c.fiveYrEnergy)}</div>
                       </div>
                       <div className="rounded-lg bg-slate-900/90 px-2.5 py-1.5">
                         <div className="text-[10px] uppercase text-slate-500">5-Yr Servicing</div>
-                        <div className="font-bold text-slate-200">{fmtMoney(c.fiveYrServicing)}</div>
+                        <div translate="no" className="notranslate font-bold tabular-nums text-slate-200">{fmtMoney(c.fiveYrServicing)}</div>
                       </div>
                       <div className="rounded-lg bg-slate-900/90 px-2.5 py-1.5">
                         <div className="text-[10px] uppercase text-slate-500">5-Yr Tax / FBT</div>
                         <div
-                          className={`font-bold ${
+                          translate="no"
+                          className={`notranslate font-bold tabular-nums ${
                             c.fiveYrTaxDelta < 0
                               ? 'text-emerald-400'
                               : c.fiveYrTaxDelta > 0
@@ -372,7 +414,7 @@ const Checker: React.FC = () => {
               })}
             </div>
 
-            <div className="mt-4 rounded-xl border border-slate-700/80 bg-slate-950/70 p-3.5 text-xs leading-relaxed text-slate-300">
+            <div key={`takeaway-${annualDistance}`} className="mt-4 rounded-xl border border-slate-700/80 bg-slate-950/70 p-3.5 text-xs leading-relaxed text-slate-300">
               <strong className="text-white">Bottom Line: </strong>
               {result.costTakeaway}
             </div>
@@ -421,7 +463,7 @@ const Checker: React.FC = () => {
         </section>
 
         {/* CARD 3: 4 REAL OWNERSHIP BARRIER RADAR CARDS */}
-        <section data-scroll-motion-skip className="mb-10">
+        <section key={`barriers-${marketId}-${profileId}-${modelId}`} data-scroll-motion-skip className="mb-10">
           <div className="mb-4 flex flex-wrap items-end justify-between gap-2">
             <div>
               <h3 className="flex flex-wrap items-center gap-2 text-xl font-extrabold text-white sm:text-2xl">
