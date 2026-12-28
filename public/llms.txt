@@ -5,7 +5,8 @@
 ## Core pages
 
 - [VoltChina home](https://voltchina.net/): Engineering investigations, free weekly brief, sponsorships, and public research samples.
-- [Sponsorships & Media Kit](https://voltchina.net/media): Verified YouTube audience geography (1.42M+ views; AU/UK/EU/US/CA 42.3%; UK+EU+US+CA 31.3%), sponsorship formats, and China-based zero-shipping production advantage.
+- [2027 Chinese EV & BYD Hybrid Buy-or-Skip Checker](https://voltchina.net/checker): Free interactive 5-year true cost and 7-point ownership reality checker across UK, Australia, EU, US, and Canada (pricing, generation gap, dealers, warranty/parts, charging, tariffs, and real dealbreakers).
+- [Sponsorships & Media Kit](https://voltchina.net/media): Verified YouTube audience geography (1.43M+ views; AU/UK/EU/US/CA 42.3%; UK+EU+US+CA 31.3%), sponsorship formats, and China-based zero-shipping production advantage.
 - [VoltChina Intelligence](https://voltchina.net/intelligence): Submit a focused pre-diligence or strategy research question. VoltChina replies in writing with suitability, scope, fixed price, exclusions, and delivery date.
 - [Robotics Access](https://voltchina.net/robotics): Written product matching, project requirement coordination, manufacturer quotation requests, and introductions for qualified robotics research and integration teams.
 - [China Humanoid Robot Buyer Checklist 2026](https://voltchina.net/robotics/buyer-checklist): A free buyer-side tool with 24 review items, a pre-purchase gate, a requirements worksheet, and a supplier answer record for teams evaluating Chinese humanoid robot platforms.

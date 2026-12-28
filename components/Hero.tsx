@@ -40,10 +40,11 @@ const Hero: React.FC = () => {
           Whenever a Chinese automaker or hardware company announces an unbelievable breakthrough, VoltChina digs into primary Chinese filings, teardown specs, and physics models to show how it actually works, what is confirmed, and what compromises it took.
         </p>
 
-        <div className="mb-4 flex flex-col items-center justify-center gap-3 sm:flex-row">
-          <a href="https://www.youtube.com/@VOLTCHINA" target="_blank" rel="noopener noreferrer" className="inline-flex w-full items-center justify-center gap-2 rounded-lg bg-volt px-6 py-3 font-bold text-white shadow-lg shadow-volt/20 transition-all hover:bg-volt-hover hover:shadow-volt/40 sm:w-auto"><i className="fa-brands fa-youtube" /> Watch on YouTube</a>
-          <a href="/media" className="w-full rounded-lg border border-white/20 bg-slate-950/35 px-6 py-3 font-bold text-white shadow-lg shadow-black/20 backdrop-blur-xl transition-all hover:border-volt/80 hover:bg-slate-950/55 hover:shadow-volt/10 sm:w-auto">Sponsorships &amp; Media Kit</a>
-          <a href="/research/byd-solid-state-battery-2026" onClick={() => trackEvent('click_public_sample')} className="w-full rounded-lg border border-white/15 bg-slate-900/40 px-6 py-3 font-semibold text-slate-200 backdrop-blur-xl transition-all hover:border-white/35 hover:text-white sm:w-auto">Public Research Sample</a>
+        <div className="mb-4 flex flex-col flex-wrap items-center justify-center gap-3 sm:flex-row">
+          <a href="https://www.youtube.com/@VOLTCHINA" target="_blank" rel="noopener noreferrer" className="inline-flex w-full items-center justify-center gap-2 rounded-lg bg-volt px-5 py-3 font-bold text-white shadow-lg shadow-volt/20 transition-all hover:bg-volt-hover hover:shadow-volt/40 sm:w-auto"><i className="fa-brands fa-youtube" /> Watch on YouTube</a>
+          <a href="/checker" className="inline-flex w-full items-center justify-center gap-2 rounded-lg border border-volt/50 bg-volt/15 px-5 py-3 font-bold text-white shadow-lg shadow-black/20 backdrop-blur-xl transition-all hover:border-volt hover:bg-volt/25 sm:w-auto"><i className="fa-solid fa-sliders text-volt" /> 2027 EV Buy-or-Skip Checker</a>
+          <a href="/media" className="w-full rounded-lg border border-white/20 bg-slate-950/35 px-5 py-3 font-bold text-white shadow-lg shadow-black/20 backdrop-blur-xl transition-all hover:border-volt/80 hover:bg-slate-950/55 hover:shadow-volt/10 sm:w-auto">Sponsorships &amp; Media Kit</a>
+          <a href="/research/byd-solid-state-battery-2026" onClick={() => trackEvent('click_public_sample')} className="w-full rounded-lg border border-white/15 bg-slate-900/40 px-5 py-3 font-semibold text-slate-200 backdrop-blur-xl transition-all hover:border-white/35 hover:text-white sm:w-auto">Public Research Sample</a>
         </div>
         <p className="mb-8 text-sm font-medium text-slate-400">Primary Chinese-language documents, BOM &amp; physics checks, and zero PR hype &mdash; built for global EV buyers, engineers, and tech consumers.</p>
 
@@ -58,8 +59,8 @@ const Hero: React.FC = () => {
           <p className="mt-3 text-xs text-slate-500">Chinese-source documents, engineering breakdowns, and cost-teardown signals. Unsubscribe anytime.</p>
         </div>
 
-        <div className="mx-auto grid max-w-5xl grid-cols-2 gap-4 border-t border-slate-800/50 pt-8 md:grid-cols-4">
-          <Stat value="1.42M+" label="YouTube Views" />
+        <div data-scroll-motion-skip className="mx-auto grid max-w-5xl grid-cols-2 gap-4 border-t border-slate-800/50 pt-8 md:grid-cols-4">
+          <Stat value="1.43M+" label="YouTube Views" />
           <Stat value="6,530+" label="YouTube Subscribers" />
           <Stat value="42.3%" label="AU / UK / EU / US / CA" />
           <Stat value="Weekly" label="English Brief" />

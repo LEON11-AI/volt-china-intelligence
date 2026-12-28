@@ -16,6 +16,7 @@ import SubmitQuery from './src/pages/SubmitQuery';
 import RequestAccess from './src/pages/RequestAccess';
 import SupplierMapThanks from './src/pages/SupplierMapThanks';
 import SampleBrief from './src/pages/SampleBrief';
+import Checker from './src/pages/Checker';
 import Legal from './src/pages/Legal';
 import NotFound from './src/pages/NotFound';
 import RoboticsAdmin from './src/pages/RoboticsAdmin';
@@ -31,6 +32,8 @@ const App: React.FC = () => {
       <ScrollMotion />
       <Routes>
         <Route path="/" element={<Home />} />
+        <Route path="/checker" element={<Checker />} />
+        <Route path="/calculator" element={<Navigate to="/checker" replace />} />
         <Route path="/media" element={<Media />} />
         <Route path="/sponsorships" element={<Navigate to="/media" replace />} />
         <Route path="/advertise" element={<Navigate to="/media" replace />} />

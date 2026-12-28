@@ -215,12 +215,33 @@ export const PAGE_METADATA: Record<string, PageMetadata> = {
     image: `${SITE_URL}/og-image.jpg`,
     schema: webPage('/terms', 'Terms of Use | VoltChina', 'Terms governing VoltChina research, commentary, forms, and commercial service inquiries.'),
   },
+  '/checker': {
+    path: '/checker',
+    title: '2027 Chinese EV & BYD Hybrid Buy-or-Skip Checker | VoltChina',
+    description: 'Interactive 5-year true cost and ownership barrier checker for BYD DM-i, BYD EVs, VW China ID. AURA L5, and XPeng L03 across UK, Australia, EU, US, and Canada — separating China viral prices from real local landed reality.',
+    image: `${SITE_URL}/og-image.jpg`,
+    schema: {
+      '@context': 'https://schema.org',
+      '@graph': [
+        webPage('/checker', '2027 Chinese EV & BYD Hybrid Buy-or-Skip Checker | VoltChina', 'Interactive 5-year true cost and ownership barrier checker for BYD DM-i, BYD EVs, VW China ID. AURA L5, and XPeng L03 across UK, Australia, EU, US, and Canada.'),
+        {
+          '@type': 'WebApplication',
+          name: 'VoltChina 2027 Chinese EV Buy-or-Skip & 5-Year Reality Checker',
+          url: `${SITE_URL}/checker`,
+          applicationCategory: 'UtilitiesApplication',
+          operatingSystem: 'All',
+          isAccessibleForFree: true,
+          creator: { '@id': ORGANIZATION_ID },
+        },
+      ],
+    },
+  },
   '/media': {
     path: '/media',
     title: 'Sponsorships & Media Kit | VoltChina',
-    description: 'Partner with VoltChina to reach 1.42M+ YouTube views across Australia, UK, Europe, the US, and Canada with clearly disclosed EV & tech integrations and zero overseas shipping.',
+    description: 'Partner with VoltChina to reach 1.43M+ YouTube views across Australia, UK, Europe, the US, and Canada with clearly disclosed EV & tech integrations and zero overseas shipping.',
     image: `${SITE_URL}/og-image.jpg`,
-    schema: webPage('/media', 'Sponsorships & Media Kit | VoltChina', 'Partner with VoltChina to reach 1.42M+ YouTube views across Australia, UK, Europe, the US, and Canada with clearly disclosed EV & tech integrations and zero overseas shipping.'),
+    schema: webPage('/media', 'Sponsorships & Media Kit | VoltChina', 'Partner with VoltChina to reach 1.43M+ YouTube views across Australia, UK, Europe, the US, and Canada with clearly disclosed EV & tech integrations and zero overseas shipping.'),
   },
 };
 
