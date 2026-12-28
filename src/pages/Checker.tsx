@@ -58,6 +58,18 @@ const Checker: React.FC = () => {
   const [annualDistance, setAnnualDistance] = useState<number>(MARKETS.UK.defaultAnnualDistance);
   const [email, setEmail] = useState('');
   const [noticeOpen, setNoticeOpen] = useState(false);
+  const [copiedCode, setCopiedCode] = useState<string | null>(null);
+
+  const handleCopyCode = (code: string) => {
+    if (navigator.clipboard?.writeText) {
+      navigator.clipboard.writeText(code).catch(() => {});
+    }
+    setCopiedCode(code);
+    trackEvent('checker_coupon_copy', { code, market: marketId });
+    window.setTimeout(() => {
+      setCopiedCode((prev) => (prev === code ? null : prev));
+    }, 2200);
+  };
 
   const market = MARKETS[marketId];
 
@@ -538,61 +550,152 @@ const Checker: React.FC = () => {
           </div>
 
           {/* Context-Aware Affiliate & Brand Sponsor Card */}
-          <div className="flex flex-col justify-between rounded-2xl border border-slate-800 bg-slate-900/75 p-6 lg:col-span-5">
+          <div
+            key={`aff-${marketId}-${modelId}`}
+            className="relative flex flex-col justify-between overflow-hidden rounded-2xl border border-volt/50 bg-gradient-to-br from-red-950/40 via-slate-900/95 to-slate-950 p-6 shadow-2xl shadow-volt/15 lg:col-span-5"
+          >
+            <div className="pointer-events-none absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-volt via-amber-400 to-volt" />
             <div>
-              <div className="mb-2 text-xs font-bold uppercase tracking-wider text-slate-400">
-                <i className="fa-solid fa-wrench mr-1.5 text-volt" />
-                Owner Resources (Affiliate Disclosure)
+              <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
+                <span className="inline-flex items-center gap-1.5 rounded-full border border-amber-400/40 bg-amber-500/15 px-2.5 py-1 text-[11px] font-extrabold uppercase tracking-wider text-amber-300">
+                  <i className="fa-solid fa-tag text-amber-300" />
+                  Exclusive Owner Perks · 5% Off
+                </span>
+                <span className="text-[11px] font-medium text-slate-400">Affiliate Partners</span>
               </div>
-              <div className="space-y-3">
+
+              <div className="space-y-3.5">
                 {result.showTopByd && (
-                  <a
-                    href="https://www.topbyd.com/?ref=voltchina"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    onClick={() => trackEvent('checker_affiliate_click', { partner: 'topbyd', market: marketId })}
-                    className="block rounded-xl border border-slate-700 bg-slate-950/75 p-3.5 transition-all hover:border-volt"
-                  >
-                    <div className="flex items-center justify-between">
-                      <span className="text-sm font-bold text-white">TOP BYD Fitted Accessories</span>
-                      <span className="rounded bg-volt/20 px-2 py-0.5 text-[11px] font-bold text-red-300">
-                        Code: LEON85 (5% Off)
+                  <div className="rounded-xl border border-volt/45 bg-slate-950/90 p-4 shadow-lg shadow-black/40">
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <div className="flex items-center gap-2">
+                        <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-volt/20 text-xs text-red-300">
+                          <i className="fa-solid fa-wrench" />
+                        </span>
+                        <span className="text-base font-extrabold text-white">
+                          <span translate="no" className="notranslate">TOP BYD</span> Fitted Accessories
+                        </span>
+                      </div>
+                      <span className="rounded-md border border-amber-400/40 bg-amber-400/15 px-2 py-0.5 text-[11px] font-extrabold uppercase tracking-wide text-amber-300">
+                        5% OFF
                       </span>
                     </div>
-                    <p className="mt-1 text-xs text-slate-400">
-                      Fitted floor mats, sunshades &amp; accessories for Atto 3, Seal, Sealion 6, Atto 2 &amp; Shark 6 (AU / UK / EU shipping).
+
+                    <p className="mt-2 text-xs leading-relaxed text-slate-300">
+                      Custom-fit floor mats, sunshades, cargo liners &amp; essentials for{' '}
+                      <span translate="no" className="notranslate font-semibold text-white">
+                        Atto 3, Seal, Sealion 6, Atto 2 &amp; Shark 6
+                      </span>{' '}
+                      (AU / UK / EU shipping).
                     </p>
-                  </a>
+
+                    <div className="mt-3.5 flex flex-col gap-2 sm:flex-row sm:items-center">
+                      <button
+                        type="button"
+                        onClick={() => handleCopyCode('LEON85')}
+                        className={`flex items-center justify-between gap-2 rounded-lg border border-dashed px-3 py-2 text-xs font-bold transition-all sm:w-auto ${
+                          copiedCode === 'LEON85'
+                            ? 'border-emerald-400/70 bg-emerald-500/20 text-emerald-300'
+                            : 'border-amber-400/60 bg-slate-900 text-amber-200 hover:border-amber-300 hover:bg-slate-800'
+                        }`}
+                      >
+                        <span className="flex items-center gap-1.5">
+                          <span className="text-[10px] uppercase tracking-wider text-slate-400">Code</span>
+                          <span translate="no" className="notranslate font-mono text-sm font-black tracking-wider text-white">
+                            LEON85
+                          </span>
+                        </span>
+                        <span translate="no" className="notranslate inline-flex items-center gap-1 text-[11px]">
+                          <i className={`fa-solid ${copiedCode === 'LEON85' ? 'fa-check' : 'fa-copy'}`} />
+                          {copiedCode === 'LEON85' ? 'Copied' : 'Copy'}
+                        </span>
+                      </button>
+
+                      <a
+                        href="https://www.topbyd.com/?ref=voltchina"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        onClick={() => trackEvent('checker_affiliate_click', { partner: 'topbyd', market: marketId })}
+                        className="flex flex-1 items-center justify-center gap-2 rounded-lg bg-volt px-4 py-2 text-xs font-extrabold uppercase tracking-wide text-white shadow-lg shadow-volt/30 transition-all hover:bg-volt-hover hover:shadow-volt/50"
+                      >
+                        <span>Shop TOP BYD (Save 5%)</span>
+                        <i className="fa-solid fa-arrow-up-right-from-square text-[10px]" />
+                      </a>
+                    </div>
+                  </div>
                 )}
 
                 {result.showTesery && (
-                  <a
-                    href="https://www.tesery.com/voltchina"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    onClick={() => trackEvent('checker_affiliate_click', { partner: 'tesery', market: marketId })}
-                    className="block rounded-xl border border-slate-800 bg-slate-950/60 p-3.5 transition-all hover:border-slate-600"
+                  <div
+                    className={`rounded-xl border p-4 ${
+                      result.showTopByd
+                        ? 'border-slate-700/90 bg-slate-950/75'
+                        : 'border-volt/45 bg-slate-950/90 shadow-lg shadow-black/40'
+                    }`}
                   >
-                    <div className="flex items-center justify-between">
-                      <span className="text-sm font-bold text-white">Tesery EV &amp; Tesla Accessories</span>
-                      <span className="rounded bg-slate-800 px-2 py-0.5 text-[11px] font-bold text-slate-300">
-                        Code: VOLTCHINA (5% Off)
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <span className="text-sm font-extrabold text-white">
+                        <span translate="no" className="notranslate">Tesery</span> EV &amp; Tesla Accessories
+                      </span>
+                      <span className="rounded-md border border-slate-600 bg-slate-800 px-2 py-0.5 text-[11px] font-bold text-amber-300">
+                        5% OFF
                       </span>
                     </div>
-                    <p className="mt-1 text-xs text-slate-400">
-                      Cross-shopping Model 3 / Model Y? Save 5% on Tesla cabin &amp; charging upgrades.
+                    <p className="mt-1.5 text-xs leading-relaxed text-slate-300">
+                      Cross-shopping Model 3 / Model Y? Save 5% on Tesla cabin, floor mat &amp; charging upgrades.
                     </p>
-                  </a>
+                    <div className="mt-3 flex flex-col gap-2 sm:flex-row sm:items-center">
+                      <button
+                        type="button"
+                        onClick={() => handleCopyCode('VOLTCHINA')}
+                        className={`flex items-center justify-between gap-2 rounded-lg border border-dashed px-3 py-1.5 text-xs font-bold transition-all ${
+                          copiedCode === 'VOLTCHINA'
+                            ? 'border-emerald-400/70 bg-emerald-500/20 text-emerald-300'
+                            : 'border-slate-600 bg-slate-900 text-slate-200 hover:border-slate-400'
+                        }`}
+                      >
+                        <span className="flex items-center gap-1.5">
+                          <span className="text-[10px] uppercase tracking-wider text-slate-400">Code</span>
+                          <span translate="no" className="notranslate font-mono text-xs font-black tracking-wider text-white">
+                            VOLTCHINA
+                          </span>
+                        </span>
+                        <span translate="no" className="notranslate inline-flex items-center gap-1 text-[11px]">
+                          <i className={`fa-solid ${copiedCode === 'VOLTCHINA' ? 'fa-check' : 'fa-copy'}`} />
+                          {copiedCode === 'VOLTCHINA' ? 'Copied' : 'Copy'}
+                        </span>
+                      </button>
+
+                      <a
+                        href="https://www.tesery.com/voltchina"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        onClick={() => trackEvent('checker_affiliate_click', { partner: 'tesery', market: marketId })}
+                        className={`flex flex-1 items-center justify-center gap-2 rounded-lg px-3.5 py-2 text-xs font-extrabold uppercase tracking-wide transition-all ${
+                          result.showTopByd
+                            ? 'border border-slate-600 bg-slate-800 text-white hover:border-volt hover:bg-volt'
+                            : 'bg-volt text-white shadow-lg shadow-volt/30 hover:bg-volt-hover'
+                        }`}
+                      >
+                        <span>Shop Tesery (5% Off)</span>
+                        <i className="fa-solid fa-arrow-up-right-from-square text-[10px]" />
+                      </a>
+                    </div>
+                  </div>
                 )}
               </div>
-              <p className="mt-2.5 text-[11px] text-slate-500">
-                Affiliate links may earn VoltChina a small commission at zero extra cost to you. Editorial verdicts remain 100% independent.
+
+              <p className="mt-3 text-[11px] leading-relaxed text-slate-500">
+                Affiliate disclosure: qualifying purchases via these links or codes may earn VoltChina a small commission at zero extra cost to you. Editorial verdicts stay 100% independent.
               </p>
             </div>
 
-            <div className="mt-4 flex items-center justify-between border-t border-slate-800 pt-3 text-xs">
-              <span className="text-slate-400">EV charger, OBD or energy brand?</span>
-              <Link to="/media" className="font-bold text-volt hover:underline">
+            <div className="mt-4 flex flex-wrap items-center justify-between gap-2 rounded-xl border border-slate-800 bg-slate-950/70 px-3.5 py-2.5 text-xs">
+              <span className="text-slate-300">EV charger, OBD or energy brand?</span>
+              <Link
+                to="/media"
+                className="inline-flex items-center gap-1.5 rounded-md bg-white/10 px-2.5 py-1 font-bold text-white transition-colors hover:bg-volt"
+              >
                 Sponsor VoltChina &rarr;
               </Link>
             </div>
