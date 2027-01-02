@@ -9,10 +9,10 @@ const encode = (data: FormData) =>
   new URLSearchParams(Array.from(data.entries()).map(([key, value]) => [key, String(value)])).toString();
 
 const audienceStats = [
-  { value: '1.42M+', label: 'Total YouTube Views' },
+  { value: '1.43M+', label: 'Total YouTube Views' },
   { value: '6,530+', label: 'YouTube Subscribers' },
   { value: '42.3%', label: 'AU / UK / EU / US / CA' },
-  { value: '0 Overseas', label: 'Sample Shipping Needed' },
+  { value: '3–7 Days', label: 'China-Local Production' },
 ];
 
 const topMarkets = [
@@ -26,35 +26,50 @@ const topMarkets = [
 const mediaServices = [
   {
     icon: 'fa-youtube',
-    badge: 'Most Flexible',
-    title: 'YouTube Mid-Roll Integration',
-    text: 'A 60–90 second dedicated integration inside an upcoming China EV, battery, or hard-tech video, paired with a pinned comment and top-of-description tracked link.',
+    badge: 'Fast Q1 Test',
+    price: '$380',
+    priceNote: 'USD flat · ≈ ¥2,550 RMB',
+    featured: false,
+    formatValue: 'Starter Integration + Commercial Ad Clip ($380)',
+    title: 'YouTube Integration + Ad Clip License',
+    text: 'A 60–90s dedicated English engineering integration inside an upcoming VOLTCHINA flagship video, plus full commercial ad rights to reuse the standalone clip.',
     bullets: [
-      'Custom technical angle matched to the video topic',
-      'Pinned comment + top-of-description UTM link',
-      'Audience fit review prior to scripting',
+      '60–90s native-grade English integration (30-day 2,000-view guarantee)',
+      'Clean standalone clip with commercial rights for Shopify, Amazon A+ & Meta ads',
+      'Permanent link + promo code across our Top 5 evergreen BYD videos',
+      'China domestic 2-day sample delivery — zero overseas freight',
     ],
   },
   {
     icon: 'fa-clapperboard',
-    badge: 'High-Intent Deep Dive',
-    title: 'Dedicated Product Explainer',
-    text: 'A full, clearly disclosed technical explainer or walkthrough showcasing your hardware, EV/energy product, software platform, or engineering capability.',
+    badge: 'Most Popular · Best ROI',
+    price: '$680',
+    priceNote: 'USD flat · ≈ ¥4,550 RMB',
+    featured: true,
+    formatValue: 'Standalone 2–3 Min Commercial Engineering Video ($680)',
+    title: 'Standalone Commercial Engineering Video',
+    text: 'A turnkey 2–3 minute broadcast-grade English technical explainer engineered for DTC product pages, Amazon A+, paid social ads, and overseas distributor decks.',
     bullets: [
-      'Script review for technical accuracy before production',
-      'Visual callouts, spec comparisons & clear CTA',
-      'Optional short-form vertical cut for YouTube Shorts',
+      '2–3 min custom English engineering explainer + 2 broadcast 1080p data charts',
+      'Perpetual commercial usage rights (Shopify, Amazon, Meta, YouTube, trade shows)',
+      'FREE bonus: 60–90s VOLTCHINA YouTube integration + Top 5 evergreen BYD links',
+      'Async written script sign-off via Email or WeChat (3–5 business day turnaround)',
     ],
   },
   {
-    icon: 'fa-envelope-open-text',
-    badge: 'Cross-Channel Bundle',
-    title: 'YouTube + Weekly Brief Package',
-    text: 'Combine YouTube reach with a featured placement in the VoltChina Weekly Brief on Substack to reach high-intent readers tracking EVs, energy, and robotics.',
+    icon: 'fa-rocket',
+    badge: 'Crowdfunding & Launch',
+    price: '$1,200',
+    priceNote: 'USD flat · ≈ ¥8,000 RMB',
+    featured: false,
+    formatValue: 'Kickstarter / Global Hardware Launch Deep-Dive ($1,200)',
+    title: 'Launch & Kickstarter Deep-Dive Package',
+    text: 'Built for Kickstarter, Indiegogo, CES, and global hardware launches that need credible, data-backed Western engineering proof to convert skeptical buyers.',
     bullets: [
-      'Top-of-newsletter sponsor block with tracked CTA',
-      'Paired with YouTube integration for multi-touch recall',
-      'Ideal for B2B tools, investing platforms, and hardware launches',
+      '3–5 min dedicated English engineering teardown / benchmark explainer video',
+      'Dedicated VOLTCHINA YouTube feature + Substack Weekly Brief top placement',
+      '3 custom 1080p comparison charts + 2 vertical 9:16 social ad cutdowns',
+      'Full commercial usage rights + China-local rapid production (5–7 days)',
     ],
   },
 ];
@@ -115,25 +130,22 @@ const Media: React.FC = () => {
       <Navbar forceDark />
       <main>
         <PageHero
-          eyebrow="SPONSORSHIPS & MEDIA KIT"
-          title="Reach Global Tech Consumers Decoding China's EV & Physical AI Wave"
-          description="VoltChina partners with portable power, home energy, EV charging, automotive tech, and investing brands through clearly disclosed YouTube integrations, technical explainers, and Weekly Brief placements — produced in China with zero overseas shipping required."
+          eyebrow="COMMERCIAL VIDEO STUDIO & MEDIA KIT"
+          title="Broadcast-Grade English Engineering Videos & Global EV Audience"
+          description="VoltChina partners with EV accessories, portable power, charging, OBD diagnostics, 3D printing, and robotics hardware brands — delivering turnkey native-grade English engineering product videos with full commercial ad rights alongside our 1.43M-view YouTube channel. Produced locally in China with zero overseas freight."
           matchHomeHero
         >
           <a
-            href="#sponsor-inquiry"
+            href="#studio-packages"
             className="rounded-lg bg-volt px-6 py-3.5 text-center font-bold text-white shadow-lg shadow-volt/20 transition-all hover:bg-volt-hover hover:shadow-volt/40"
           >
-            Request Rate Card &amp; Availability
+            View Studio Packages ($380–$1,200)
           </a>
           <a
-            href="https://www.youtube.com/@VOLTCHINA"
-            target="_blank"
-            rel="noopener noreferrer"
+            href="#sponsor-inquiry"
             className="rounded-lg border border-white/20 bg-slate-950/35 px-6 py-3.5 text-center font-bold text-white shadow-lg shadow-black/20 backdrop-blur-xl transition-all hover:border-volt hover:bg-slate-900"
           >
-            <i className="fa-brands fa-youtube mr-2 text-volt" />
-            Explore YouTube Channel
+            Book a Slot / Request Sample
           </a>
         </PageHero>
 
@@ -171,28 +183,45 @@ const Media: React.FC = () => {
           </div>
         </section>
 
-        <section className="border-b border-slate-800 bg-slate-950 py-20">
+        <section id="studio-packages" className="scroll-mt-24 border-b border-slate-800 bg-slate-950 py-20 md:scroll-mt-28">
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <div className="mb-12 max-w-3xl">
-              <p className="mb-4 text-sm font-semibold uppercase tracking-[0.2em] text-volt">Sponsorship Formats</p>
-              <h2 className="mb-4 text-3xl font-bold text-white md:text-4xl">Clear formats. Transparent disclosure.</h2>
+              <p className="mb-4 text-sm font-semibold uppercase tracking-[0.2em] text-volt">Studio Packages &amp; Transparent Rates</p>
+              <h2 className="mb-4 text-3xl font-bold text-white md:text-4xl">Commercial English video assets + channel reach.</h2>
               <p className="text-slate-400">
-                Every sponsorship is vetted for genuine relevance to our EV, battery, energy, and robotics audience. Full current analytics (geography, age brackets, recent views) are shared on request.
+                Hiring overseas English hardware creators for a single licensed technical ad clip typically costs $1,000–$3,000 plus weeks of international shipping. Every VoltChina package delivers ready-to-run commercial English creative produced locally in China, with transparent editorial disclosure.
               </p>
             </div>
             <div className="grid gap-6 lg:grid-cols-3">
               {mediaServices.map((service) => (
-                <div key={service.title} className="flex flex-col rounded-2xl border border-slate-800 bg-slate-900/70 p-8">
-                  <div className="mb-6 flex items-center justify-between gap-3">
+                <div
+                  key={service.title}
+                  className={`flex flex-col rounded-2xl border p-8 ${
+                    service.featured
+                      ? 'border-volt bg-slate-900/90 shadow-xl shadow-volt/10 ring-1 ring-volt/40'
+                      : 'border-slate-800 bg-slate-900/70'
+                  }`}
+                >
+                  <div className="mb-5 flex items-center justify-between gap-3">
                     <div className="flex h-11 w-11 items-center justify-center rounded-full bg-volt/10">
                       <i className={`${service.icon === 'fa-youtube' ? 'fa-brands' : 'fa-solid'} ${service.icon} text-volt`} />
                     </div>
-                    <span className="rounded-full border border-slate-700 bg-slate-950 px-3 py-1 text-xs font-semibold text-slate-300">
+                    <span
+                      className={`rounded-full border px-3 py-1 text-xs font-semibold ${
+                        service.featured
+                          ? 'border-volt/50 bg-volt/15 text-red-200'
+                          : 'border-slate-700 bg-slate-950 text-slate-300'
+                      }`}
+                    >
                       {service.badge}
                     </span>
                   </div>
-                  <h3 className="mb-3 text-xl font-bold text-white">{service.title}</h3>
-                  <p className="text-sm leading-relaxed text-slate-400">{service.text}</p>
+                  <h3 className="text-xl font-bold text-white">{service.title}</h3>
+                  <div className="mt-3 flex items-baseline gap-2.5">
+                    <span className="text-3xl font-black tracking-tight text-white">{service.price}</span>
+                    <span className="text-xs font-medium text-slate-400">{service.priceNote}</span>
+                  </div>
+                  <p className="mt-3 text-sm leading-relaxed text-slate-400">{service.text}</p>
                   <ul className="mt-6 flex-1 space-y-2.5 border-t border-slate-800 pt-5 text-sm text-slate-300">
                     {service.bullets.map((bullet) => (
                       <li key={bullet} className="flex items-start gap-2.5">
@@ -203,12 +232,33 @@ const Media: React.FC = () => {
                   </ul>
                   <a
                     href="#sponsor-inquiry"
-                    className="mt-8 inline-flex items-center gap-2 text-sm font-bold text-volt hover:text-volt-light"
+                    className={`mt-8 inline-flex w-full items-center justify-center gap-2 rounded-lg px-4 py-3 text-sm font-bold transition-all ${
+                      service.featured
+                        ? 'bg-volt text-white shadow-lg shadow-volt/20 hover:bg-volt-hover'
+                        : 'border border-slate-700 bg-slate-950 text-white hover:border-volt hover:text-volt-light'
+                    }`}
                   >
-                    Inquire about this format <i className="fa-solid fa-arrow-right text-xs" />
+                    Book {service.price} Package <i className="fa-solid fa-arrow-right text-xs" />
                   </a>
                 </div>
               ))}
+            </div>
+
+            <div className="mt-10 rounded-2xl border border-slate-800 bg-slate-900/70 p-6 md:p-7">
+              <div className="flex flex-col justify-between gap-4 md:flex-row md:items-center">
+                <div className="max-w-4xl">
+                  <p className="text-xs font-bold uppercase tracking-[0.16em] text-volt">China Outbound Brand Fast-Track &middot; 中国出海硬件品牌专属通道</p>
+                  <p className="mt-2 text-sm leading-relaxed text-slate-300">
+                    面向深圳 / 杭州 / 东莞及国内新能源、BYD 配件、充电桩、户外储能、OBD、3D 打印与机器人出海团队：支持<strong className="text-white">国内顺丰寄样（免国际运费与清关）</strong>、<strong className="text-white">全中文微信/邮件高效对接脚本</strong>、灵活支持美元或人民币结算，<strong className="text-white">3–7 个工作日极速交付</strong>欧美本土级英文工程商业成片与商用投流授权。
+                  </p>
+                </div>
+                <a
+                  href="#sponsor-inquiry"
+                  className="inline-flex shrink-0 items-center justify-center gap-2 rounded-lg border border-volt/50 bg-volt/10 px-5 py-3 text-sm font-bold text-white transition-all hover:bg-volt"
+                >
+                  提交合作需求 / 留微信号 <i className="fa-solid fa-arrow-right text-xs" />
+                </a>
+              </div>
             </div>
           </div>
         </section>
@@ -286,18 +336,23 @@ const Media: React.FC = () => {
                   <input id="mp_company" name="company_brand" type="text" required placeholder="Brand name & website" className="w-full rounded-lg border border-slate-700 bg-slate-950 px-3 py-3 text-white outline-none transition-colors placeholder:text-slate-500 focus:border-volt focus:ring-1 focus:ring-volt" />
                 </div>
                 <div>
-                  <label htmlFor="mp_format" className="mb-2 block text-sm font-medium text-slate-200">Preferred format</label>
-                  <select id="mp_format" name="preferred_format" defaultValue="YouTube Mid-Roll Integration" className="w-full rounded-lg border border-slate-700 bg-slate-950 px-3 py-3 text-white outline-none transition-colors focus:border-volt focus:ring-1 focus:ring-volt">
-                    <option value="YouTube Mid-Roll Integration">YouTube Mid-Roll Integration</option>
-                    <option value="Dedicated Product Explainer">Dedicated Product Explainer</option>
-                    <option value="YouTube + Weekly Brief Bundle">YouTube + Weekly Brief Bundle</option>
+                  <label htmlFor="mp_format" className="mb-2 block text-sm font-medium text-slate-200">Preferred package</label>
+                  <select id="mp_format" name="preferred_format" defaultValue="Standalone 2–3 Min Commercial Engineering Video ($680)" className="w-full rounded-lg border border-slate-700 bg-slate-950 px-3 py-3 text-white outline-none transition-colors focus:border-volt focus:ring-1 focus:ring-volt">
+                    <option value="Starter Integration + Commercial Ad Clip ($380)">Starter Integration + Commercial Ad Clip ($380)</option>
+                    <option value="Standalone 2–3 Min Commercial Engineering Video ($680)">Standalone 2–3 Min Commercial Engineering Video ($680)</option>
+                    <option value="Kickstarter / Global Hardware Launch Deep-Dive ($1,200)">Kickstarter / Global Hardware Launch Deep-Dive ($1,200)</option>
+                    <option value="YouTube Mid-Roll Integration">YouTube Mid-Roll Integration ($280+)</option>
                     <option value="Affiliate / Long-Term Partnership">Affiliate / Long-Term Partnership</option>
                     <option value="Not sure yet">Not sure yet</option>
                   </select>
                 </div>
                 <div className="sm:col-span-2">
-                  <label htmlFor="mp_details" className="mb-2 block text-sm font-medium text-slate-200">Product, target timing &amp; budget range <span className="text-volt">*</span></label>
-                  <textarea id="mp_details" name="campaign_details" rows={4} required placeholder="Briefly describe the product/campaign, target publish window, and approximate budget range." className="w-full resize-y rounded-lg border border-slate-700 bg-slate-950 px-3 py-3 text-white outline-none transition-colors placeholder:text-slate-500 focus:border-volt focus:ring-1 focus:ring-volt" />
+                  <label htmlFor="mp_wechat" className="mb-2 block text-sm font-medium text-slate-200">WeChat ID / Async Messaging (Optional &middot; 中国团队可留微信号快速对接)</label>
+                  <input id="mp_wechat" name="wechat_or_contact" type="text" placeholder="Optional: WeChat ID or WhatsApp for faster async script & sample coordination" className="w-full rounded-lg border border-slate-700 bg-slate-950 px-3 py-3 text-white outline-none transition-colors placeholder:text-slate-500 focus:border-volt focus:ring-1 focus:ring-volt" />
+                </div>
+                <div className="sm:col-span-2">
+                  <label htmlFor="mp_details" className="mb-2 block text-sm font-medium text-slate-200">Product, target timing &amp; deliverables <span className="text-volt">*</span></label>
+                  <textarea id="mp_details" name="campaign_details" rows={4} required placeholder="Share your product link (Shopify / Amazon / Kickstarter), target publish date, and whether you need commercial ad-usage rights." className="w-full resize-y rounded-lg border border-slate-700 bg-slate-950 px-3 py-3 text-white outline-none transition-colors placeholder:text-slate-500 focus:border-volt focus:ring-1 focus:ring-volt" />
                 </div>
               </div>
               <div ref={feedbackRef} className="mt-5" aria-live="polite">
